@@ -309,12 +309,14 @@ ul.rule li b { color: var(--fg); font-weight: 600; }
 @media (min-width: 64rem) { .people { grid-template-columns: repeat(4, 1fr); } }
 .people li { display: flex; gap: 1rem; align-items: flex-start; min-width: 0; }
 .avatar {
+  position: relative; overflow: hidden;
   width: 4.5rem; height: 4.5rem; flex: none;
   object-fit: cover;
   background: var(--fg); color: var(--bg);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-mono); font-size: 0.9rem; letter-spacing: 0.08em;
 }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .people .who { min-width: 0; }
 .people h4 { font-size: 0.975rem; font-weight: 600; letter-spacing: -0.01em; }
 .people h4 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
@@ -662,28 +664,28 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
     <h2>Scientific Organizing Committee</h2>
     <ul class="people">
       <li>
-        <div class="avatar" aria-hidden="true">EC</div>
+        <div class="avatar" aria-hidden="true">EC<img src="images/soc/calamari.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
         <div class="who">
           <h4>Emily Calamari</h4>
           <p>American Museum of Natural History</p>
         </div>
       </li>
       <li>
-        <div class="avatar" aria-hidden="true">JF</div>
+        <div class="avatar" aria-hidden="true">JF<img src="images/soc/faherty.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
         <div class="who">
           <h4>Jacqueline K. Faherty</h4>
           <p>American Museum of Natural History</p>
         </div>
       </li>
       <li>
-        <div class="avatar" aria-hidden="true">MG</div>
+        <div class="avatar" aria-hidden="true">MG<img src="images/soc/gemma.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
         <div class="who">
           <h4>Marina Gemma</h4>
           <p>American Museum of Natural History</p>
         </div>
       </li>
       <li>
-        <div class="avatar" aria-hidden="true">CV</div>
+        <div class="avatar" aria-hidden="true">CV<img src="images/soc/visscher.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
         <div class="who">
           <h4>Channon Visscher</h4>
           <p>Dordt University</p>
