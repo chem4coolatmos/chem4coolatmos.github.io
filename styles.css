@@ -84,6 +84,8 @@ a { color: inherit; }
 }
 .wordmark { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
 .wordmark em { font-style: normal; color: var(--accent); }
+.barnote { margin: 0; color: var(--muted-fg); text-align: right; white-space: nowrap; }
+@media (max-width: 34rem) { .barnote { display: none; } }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -106,22 +108,22 @@ a { color: inherit; }
 .btn.sm { padding: 0.5rem 1.1rem; }
 nav.subnav { display: flex; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--fg); }
 nav.subnav a {
-  flex: 1 1 7.5rem;
+  flex: 1 1 8.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.8rem 0.5rem;
+  padding: 0.95rem 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted-fg);
   text-decoration: none;
   border-right: 1px solid var(--border);
   transition: color 0.2s, background 0.2s;
 }
-@media (max-width: 47.99rem) { nav.subnav a { letter-spacing: 0.12em; border-bottom: 1px solid var(--border); } }
+@media (max-width: 47.99rem) { nav.subnav a { font-size: 0.75rem; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); } }
 nav.subnav a:last-child { border-right: 0; }
 nav.subnav a:hover, nav.subnav a:focus-visible { color: var(--accent); }
 nav.subnav a[aria-current="page"] { color: var(--accent-fg); background: var(--accent); }
