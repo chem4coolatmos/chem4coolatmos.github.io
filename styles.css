@@ -109,7 +109,7 @@ a { color: inherit; }
 .btn.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .btn.solid:hover, .btn.solid:focus-visible { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .btn.sm { padding: 0.5rem 1.1rem; }
-nav.subnav { display: flex; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--fg); }
+nav.subnav { display: flex; flex-wrap: wrap; background: var(--bg); border-top: 2px solid var(--bg); border-bottom: 1px solid var(--fg); }
 nav.subnav a {
   flex: 1 1 8.5rem;
   display: flex;
