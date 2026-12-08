@@ -235,6 +235,70 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .slot.break { background: transparent; }
 .slot.break .what h4 { font-weight: 400; color: var(--muted-fg); font-size: 0.925rem; }
 
+/* ---------- Calendar ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2rem; }
+.legend span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend i { width: 0.75rem; height: 0.75rem; display: block; border-left: 2px solid currentColor; }
+.scrollnote { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); margin: 1.5rem 0 0.5rem; }
+@media (min-width: 56rem) { .scrollnote { display: none; } }
+.calwrap { margin-top: 0.75rem; overflow-x: auto; border: 1px solid var(--border); }
+.cal {
+  display: grid;
+  grid-template-columns: 4.25rem repeat(5, minmax(8.75rem, 1fr));
+  grid-template-rows: auto repeat(27, 1.8rem);
+  min-width: 50rem;
+  background: var(--bg);
+}
+.cal-corner { grid-column: 1; grid-row: 1; border-bottom: 1px solid var(--fg); border-right: 1px solid var(--border); }
+.cal-day {
+  grid-row: 1;
+  border-bottom: 1px solid var(--fg);
+  border-right: 1px solid var(--border);
+  padding: 0.6rem 0.6rem 0.5rem;
+  display: flex; flex-direction: column; gap: 0.1rem;
+}
+.cal-day:last-of-type { border-right: 0; }
+.cal-day b { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.cal-day span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); }
+.cal-time {
+  grid-column: 1;
+  font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.1em;
+  color: var(--muted-fg);
+  text-align: right;
+  padding: 0.2rem 0.5rem 0 0;
+  border-right: 1px solid var(--border);
+}
+.cal-rule { grid-column: 2 / -1; border-top: 1px solid var(--border); pointer-events: none; }
+.ev {
+  margin: 1px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.7rem;
+  line-height: 1.22;
+  overflow: hidden;
+  border-left: 2px solid currentColor;
+}
+.ev .evt { display: block; font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; opacity: 0.65; margin-bottom: 0.1rem; }
+.lect, .legend .lect { background: #EDE0C4; color: #5A3F12; }
+.prac, .legend .prac { background: #DCE6DC; color: #35502F; }
+.plen, .legend .plen { background: #442D15; color: #F5F4EC; }
+.meal, .legend .meal { background: #F0EADC; color: #866B41; }
+.logi, .legend .logi { background: #E7E1D2; color: #6F5A31; }
+.brk  { color: #9A917F; border-left-color: transparent; font-size: 0.625rem; }
+.free { color: #AAA394; border-left-color: transparent; font-size: 0.625rem; font-style: italic; }
+
+details.sessions { margin-top: 3rem; border-top: 1px solid var(--fg); }
+details.sessions > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 0;
+  font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent);
+  display: flex; justify-content: space-between; gap: 1rem;
+}
+details.sessions > summary::-webkit-details-marker { display: none; }
+details.sessions > summary::after { content: "+"; }
+details.sessions[open] > summary::after { content: "–"; }
+
 /* ---------- Lists ---------- */
 ul.rule { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 ul.rule li { font-size: 0.925rem; color: var(--muted-fg); padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
@@ -336,6 +400,106 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
     <h2>Five days, built in sequence</h2>
     <p class="lede">Mornings are graduate-level lectures from experts across astronomy, astrochemistry, planetary science, and meteoritics. Afternoons reinforce them through guided computational notebooks and small-group problem solving. Each day depends on the one before it.</p>
 
+    <div class="legend">
+      <span class="lect"><i></i>Lecture</span>
+      <span class="prac"><i></i>Hands-on</span>
+      <span class="plen"><i></i>Plenary</span>
+      <span class="meal"><i></i>Meals</span>
+      <span class="logi"><i></i>Arrival &amp; departure</span>
+    </div>
+    <p class="scrollnote">Scroll the grid sideways →</p>
+    <div class="calwrap">
+    <div class="cal" role="table" aria-label="Workshop schedule, Monday to Friday">
+      <div class="cal-corner" role="columnheader"></div>
+      <div class="cal-day" style="grid-column:2" role="columnheader"><b>Mon</b><span>Day 1</span></div>
+      <div class="cal-day" style="grid-column:3" role="columnheader"><b>Tue</b><span>Day 2</span></div>
+      <div class="cal-day" style="grid-column:4" role="columnheader"><b>Wed</b><span>Day 3</span></div>
+      <div class="cal-day" style="grid-column:5" role="columnheader"><b>Thu</b><span>Day 4</span></div>
+      <div class="cal-day" style="grid-column:6" role="columnheader"><b>Fri</b><span>Day 5</span></div>
+      <div class="cal-time" style="grid-row:2">8 AM</div>
+      <div class="cal-rule" style="grid-row:2"></div>
+      <div class="cal-time" style="grid-row:4">9 AM</div>
+      <div class="cal-rule" style="grid-row:4"></div>
+      <div class="cal-time" style="grid-row:6">10 AM</div>
+      <div class="cal-rule" style="grid-row:6"></div>
+      <div class="cal-time" style="grid-row:8">11 AM</div>
+      <div class="cal-rule" style="grid-row:8"></div>
+      <div class="cal-time" style="grid-row:10">12 PM</div>
+      <div class="cal-rule" style="grid-row:10"></div>
+      <div class="cal-time" style="grid-row:12">1 PM</div>
+      <div class="cal-rule" style="grid-row:12"></div>
+      <div class="cal-time" style="grid-row:14">2 PM</div>
+      <div class="cal-rule" style="grid-row:14"></div>
+      <div class="cal-time" style="grid-row:16">3 PM</div>
+      <div class="cal-rule" style="grid-row:16"></div>
+      <div class="cal-time" style="grid-row:18">4 PM</div>
+      <div class="cal-rule" style="grid-row:18"></div>
+      <div class="cal-time" style="grid-row:20">5 PM</div>
+      <div class="cal-rule" style="grid-row:20"></div>
+      <div class="cal-time" style="grid-row:22">6 PM</div>
+      <div class="cal-rule" style="grid-row:22"></div>
+      <div class="cal-time" style="grid-row:24">7 PM</div>
+      <div class="cal-rule" style="grid-row:24"></div>
+      <div class="cal-time" style="grid-row:26">8 PM</div>
+      <div class="cal-rule" style="grid-row:26"></div>
+      <div class="cal-time" style="grid-row:28">9 PM</div>
+      <div class="cal-rule" style="grid-row:28"></div>
+      <div class="ev logi" style="grid-column:2;grid-row:6/11"><span class="evt">10 AM</span>Arrival &amp; check-in</div>
+      <div class="ev meal" style="grid-column:2;grid-row:11/13"><span class="evt">12:30 PM</span>Lunch</div>
+      <div class="ev plen" style="grid-column:2;grid-row:13/14">Welcome &amp; introductions</div>
+      <div class="ev lect" style="grid-column:2;grid-row:14/16"><span class="evt">2 PM</span>Atmospheric Chemistry in the JWST Era</div>
+      <div class="ev brk" style="grid-column:2;grid-row:16/17">Coffee</div>
+      <div class="ev lect" style="grid-column:2;grid-row:17/19"><span class="evt">3:30 PM</span>Chemical Thermodynamics</div>
+      <div class="ev lect" style="grid-column:2;grid-row:19/21"><span class="evt">4:30 PM</span>Chemical Equilibrium</div>
+      <div class="ev free" style="grid-column:2;grid-row:21/23"><span class="evt">5:30 PM</span>Free time</div>
+      <div class="ev meal" style="grid-column:2;grid-row:23/26"><span class="evt">6:30 PM</span>Dinner</div>
+      <div class="ev prac" style="grid-column:2;grid-row:26/29"><span class="evt">8 PM</span>Gibbs free energy minimization</div>
+      <div class="ev meal" style="grid-column:3;grid-row:2/4"><span class="evt">8 AM</span>Breakfast</div>
+      <div class="ev lect" style="grid-column:3;grid-row:4/6"><span class="evt">9 AM</span>Chemical Kinetics</div>
+      <div class="ev brk" style="grid-column:3;grid-row:6/7">Coffee</div>
+      <div class="ev lect" style="grid-column:3;grid-row:7/9"><span class="evt">10:30 AM</span>Atmospheric Mixing</div>
+      <div class="ev lect" style="grid-column:3;grid-row:9/11"><span class="evt">11:30 AM</span>Disequilibrium Processes</div>
+      <div class="ev meal" style="grid-column:3;grid-row:11/14"><span class="evt">12:30 PM</span>Lunch</div>
+      <div class="ev prac" style="grid-column:3;grid-row:14/17"><span class="evt">2 PM</span>Reaction networks &amp; quenching</div>
+      <div class="ev brk" style="grid-column:3;grid-row:17/18">Coffee</div>
+      <div class="ev prac" style="grid-column:3;grid-row:18/20"><span class="evt">4 PM</span>Discussion &amp; report-back</div>
+      <div class="ev free" style="grid-column:3;grid-row:20/23"><span class="evt">5 PM</span>Free time</div>
+      <div class="ev meal" style="grid-column:3;grid-row:23/26"><span class="evt">6:30 PM</span>Dinner</div>
+      <div class="ev meal" style="grid-column:4;grid-row:2/4"><span class="evt">8 AM</span>Breakfast</div>
+      <div class="ev lect" style="grid-column:4;grid-row:4/6"><span class="evt">9 AM</span>Condensation Thermodynamics</div>
+      <div class="ev brk" style="grid-column:4;grid-row:6/7">Coffee</div>
+      <div class="ev lect" style="grid-column:4;grid-row:7/9"><span class="evt">10:30 AM</span>Cloud Microphysics</div>
+      <div class="ev lect" style="grid-column:4;grid-row:9/11"><span class="evt">11:30 AM</span>Clouds in Giant Planets</div>
+      <div class="ev meal" style="grid-column:4;grid-row:11/14"><span class="evt">12:30 PM</span>Lunch</div>
+      <div class="ev prac" style="grid-column:4;grid-row:14/17"><span class="evt">2 PM</span>Condensation sequences &amp; cloud layers</div>
+      <div class="ev brk" style="grid-column:4;grid-row:17/18">Coffee</div>
+      <div class="ev prac" style="grid-column:4;grid-row:18/20"><span class="evt">4 PM</span>Discussion &amp; report-back</div>
+      <div class="ev free" style="grid-column:4;grid-row:20/23"><span class="evt">5 PM</span>Free time</div>
+      <div class="ev meal" style="grid-column:4;grid-row:23/26"><span class="evt">6:30 PM</span>Dinner</div>
+      <div class="ev meal" style="grid-column:5;grid-row:2/4"><span class="evt">8 AM</span>Breakfast</div>
+      <div class="ev lect" style="grid-column:5;grid-row:4/6"><span class="evt">9 AM</span>Mineralogy for Atmospheric Scientists</div>
+      <div class="ev brk" style="grid-column:5;grid-row:6/7">Coffee</div>
+      <div class="ev lect" style="grid-column:5;grid-row:7/9"><span class="evt">10:30 AM</span>Meteoritics &amp; Condensation Chemistry</div>
+      <div class="ev lect" style="grid-column:5;grid-row:9/11"><span class="evt">11:30 AM</span>Under the Hood of Atmospheric Models</div>
+      <div class="ev meal" style="grid-column:5;grid-row:11/14"><span class="evt">12:30 PM</span>Lunch</div>
+      <div class="ev prac" style="grid-column:5;grid-row:14/17"><span class="evt">2 PM</span>Chemistry modules &amp; model comparison</div>
+      <div class="ev brk" style="grid-column:5;grid-row:17/18">Coffee</div>
+      <div class="ev prac" style="grid-column:5;grid-row:18/20"><span class="evt">4 PM</span>Sensitivity studies</div>
+      <div class="ev free" style="grid-column:5;grid-row:20/23"><span class="evt">5 PM</span>Free time</div>
+      <div class="ev meal" style="grid-column:5;grid-row:23/26"><span class="evt">6:30 PM</span>Group dinner</div>
+      <div class="ev meal" style="grid-column:6;grid-row:2/4"><span class="evt">8 AM</span>Breakfast &amp; check-out</div>
+      <div class="ev lect" style="grid-column:6;grid-row:4/6"><span class="evt">9 AM</span>Chemistry in Atmospheric Retrievals</div>
+      <div class="ev brk" style="grid-column:6;grid-row:6/7">Coffee</div>
+      <div class="ev lect" style="grid-column:6;grid-row:7/9"><span class="evt">10:30 AM</span>Future Directions</div>
+      <div class="ev prac" style="grid-column:6;grid-row:9/11"><span class="evt">11:30 AM</span>Capstone: interpreting JWST spectra</div>
+      <div class="ev plen" style="grid-column:6;grid-row:11/12">Closing session</div>
+      <div class="ev logi" style="grid-column:6;grid-row:12/13">Grab-and-go lunch &amp; departures</div>
+    </div>
+    </div>
+
+    <details class="sessions">
+      <summary>Full session descriptions</summary>
+
     <!-- DAY 1 -->
     <div class="day-head">
       <span class="tag">Day 1 · Monday</span>
@@ -425,6 +589,7 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
     <div class="slot"><div class="time">11:30 AM</div><div class="what"><span class="kind">Capstone</span><h4>Looking Under the Hood</h4><p class="covers">Interdisciplinary teams interpret representative JWST spectra: why particular molecules are observed, which condensates should form, where equilibrium chemistry breaks down, and how model assumptions drive retrievals.</p></div></div>
     <div class="slot"><div class="time">12:30 PM</div><div class="what"><span class="kind">Plenary</span><h4>Closing session</h4><p class="covers">Panel discussion with instructors; career pathways in interdisciplinary atmospheric science; building long-term collaborations; participant feedback.</p></div></div>
     <div class="slot break"><div class="time">1:00 PM</div><div class="what"><h4>Grab-and-go lunch &amp; departures</h4></div></div>
+    </details>
   </section>
 
   <section id="participation" class="pad" style="background:var(--muted)">
