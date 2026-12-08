@@ -1,0 +1,514 @@
+<title>Chemistry for Cool Atmospheres</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: full-bleed bordered bands, square corners, mono rules — Ray Phoenix palette. */
+:root {
+  --bg:        #F5F4EC;
+  --fg:        #442D15;
+  --accent:    #AB7E27;
+  --accent-fg: #F5F4EC;
+  --muted:     #E9E6D5;
+  --muted-fg:  #78573A;
+  --border:    #CBC5B8;
+  --font-sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; border-radius: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.pad {
+  padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 48rem) {
+  .pad {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 500; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- Ticker ---------- */
+.ticker {
+  background: var(--accent);
+  overflow: hidden;
+  white-space: nowrap;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.ticker-track { display: inline-flex; animation: marquee 40s linear infinite; }
+.ticker span {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-fg);
+  padding: 0.6rem 1rem;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+/* ---------- Header ---------- */
+.bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.wordmark { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
+.wordmark em { font-style: normal; color: var(--muted-fg); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  background: transparent;
+  padding: 0.7rem 1.6rem;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.btn:hover, .btn:focus-visible { background: var(--fg); color: var(--bg); }
+.btn.quiet { border-color: var(--border); }
+.btn.sm { padding: 0.5rem 1.1rem; }
+nav.subnav { display: none; background: var(--bg); border-bottom: 1px solid var(--border); }
+@media (min-width: 48rem) { nav.subnav { display: flex; } }
+nav.subnav a {
+  flex: 1;
+  text-align: center;
+  padding: 0.8rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+  text-decoration: none;
+  border-right: 1px solid var(--border);
+  transition: color 0.2s;
+}
+nav.subnav a:last-child { border-right: 0; }
+nav.subnav a:hover { color: var(--fg); }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 4rem 3rem; }
+@media (min-width: 48rem) { .hero { padding-block: 6rem 4rem; } }
+.hero h1 {
+  font-size: clamp(2.5rem, 1.1rem + 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  max-width: 16ch;
+}
+.hero-foot {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+@media (min-width: 52rem) {
+  .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+}
+.hero-foot .mono { color: var(--muted-fg); margin: 0 0 1.4rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-claim {
+  font-size: clamp(1.4rem, 0.9rem + 1.8vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 14ch;
+  min-width: 0;
+}
+@media (min-width: 52rem) { .hero-claim { text-align: right; } }
+.band { display: block; width: 100%; height: clamp(170px, 24vw, 300px); }
+img.band { object-fit: cover; object-position: 50% 62%; height: clamp(200px, 30vw, 420px); background: var(--muted); }
+.accentbar { width: 100%; height: 3px; background: var(--accent); }
+
+/* ---------- Photos ---------- */
+.photogrid { display: grid; gap: 1.75rem; margin-top: 2.75rem; }
+@media (min-width: 48rem) { .photogrid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.photogrid figure { margin: 0; min-width: 0; }
+.photogrid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--muted);
+}
+.photogrid figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+  margin-top: 0.7rem;
+}
+.credit { font-size: 0.8rem; color: var(--muted-fg); margin-top: 2rem; }
+
+/* ---------- Sections ---------- */
+section { padding-block: 4rem; }
+@media (min-width: 48rem) { section { padding-block: 6rem; } }
+.eyebrow { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+h2 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 1.25rem; }
+h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+.lede { font-size: 1.15rem; color: var(--muted-fg); max-width: 54ch; }
+.prose { max-width: 62ch; }
+.prose p { color: var(--fg); }
+
+.grid3 { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+@media (min-width: 48rem) { .grid3 { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.grid3 > div { min-width: 0; border-top: 1px solid var(--fg); padding-top: 1rem; }
+.grid3 .num { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; color: var(--accent); display: block; margin-bottom: 0.6rem; }
+.grid3 p { font-size: 0.925rem; color: var(--muted-fg); margin: 0.4rem 0 0; }
+
+.grid2 { display: grid; gap: 2.5rem; margin-top: 2rem; }
+@media (min-width: 52rem) { .grid2 { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.grid2 > div { min-width: 0; }
+.grid2 p { font-size: 0.95rem; color: var(--muted-fg); }
+.grid2 h3 { margin-bottom: 0.75rem; }
+
+.callout { background: var(--muted); padding: 1.25rem 1.4rem; margin-top: 1.5rem; }
+.callout p { margin: 0; font-size: 0.925rem; color: var(--muted-fg); }
+.callout strong { color: var(--fg); font-weight: 600; }
+
+/* ---------- Schedule ---------- */
+.day-head {
+  border-top: 2px solid var(--fg);
+  padding-top: 1.1rem;
+  margin-top: 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+}
+.day-head:first-of-type { margin-top: 2.5rem; }
+.day-head .tag { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.day-head h3 { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); font-weight: 500; letter-spacing: -0.02em; }
+.day-q { font-family: var(--font-sans); font-style: italic; color: var(--muted-fg); font-size: 0.95rem; margin: 0.6rem 0 0; max-width: 62ch; }
+.colhead { display: none; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-top: 1.5rem; }
+@media (min-width: 44rem) {
+  .colhead { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
+}
+.colhead span { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); }
+.slot {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+@media (min-width: 44rem) {
+  .slot { grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
+}
+.slot .time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-fg); padding-top: 0.15rem; white-space: nowrap; }
+.slot .what { min-width: 0; }
+.slot .what h4 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.slot .kind { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.2rem; }
+.slot .covers { font-size: 0.875rem; color: var(--muted-fg); margin: 0.4rem 0 0; max-width: 64ch; }
+.slot.break { background: transparent; }
+.slot.break .what h4 { font-weight: 400; color: var(--muted-fg); font-size: 0.925rem; }
+
+/* ---------- Lists ---------- */
+ul.rule { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+ul.rule li { font-size: 0.925rem; color: var(--muted-fg); padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+ul.rule li:last-child { border-bottom: 0; }
+ul.rule li b { color: var(--fg); font-weight: 600; }
+.tba { color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; }
+
+/* ---------- Facts ---------- */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.75rem; margin-top: 2.5rem; }
+.facts dt { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 0.35rem; }
+.facts dd { margin: 0; font-size: 1rem; font-weight: 500; min-width: 0; }
+
+footer { border-top: 1px solid var(--fg); padding-block: 3rem 3.5rem; }
+footer .mono { color: var(--muted-fg); display: block; margin-bottom: 0.9rem; }
+footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch; }
+.contact { font-family: var(--font-mono); font-size: 0.9rem; letter-spacing: 0; word-break: break-word; }
+</style>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ </span>
+    <span>Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ </span>
+  </div>
+</div>
+
+<header>
+  <div class="bar pad">
+    <a class="wordmark" href="#top">Cool Atmospheres <em>27</em></a>
+    <a class="btn sm" href="#participation">Participation →</a>
+  </div>
+  <nav class="subnav">
+    <a href="#about">About</a>
+    <a href="#program">Program</a>
+    <a href="#participation">Participation</a>
+    <a href="#setting">Setting</a>
+    <a href="#access">Access</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero pad" style="padding-bottom:0">
+    <h1>Chemistry for Cool Atmospheres</h1>
+    <div class="hero-foot">
+      <div>
+        <p class="mono">Sept/Oct 2027 · Northeast United States</p>
+        <div class="hero-cta">
+          <a class="btn" href="#program">View the program →</a>
+          <a class="btn quiet" href="#participation">Who should attend →</a>
+        </div>
+      </div>
+      <p class="hero-claim">Building chemical literacy for substellar astronomy.</p>
+    </div>
+  </section>
+
+  <img class="band" src="images/balloon-sky.jpg" alt="Dozens of hot air balloons rising against a clear teal morning sky" loading="eager" decoding="async">
+  <div class="accentbar"></div>
+
+  <section id="about" class="pad">
+    <p class="eyebrow">The gap</p>
+    <h2>JWST now delivers spectra more precise than the chemistry inside our models.</h2>
+    <p class="lede">The dominant questions have shifted. Not "what molecules are present?" but "why are they present?", "which condensates should form?", and "where does equilibrium chemistry break down?"</p>
+    <div class="prose">
+      <p>Chemistry underpins nearly every atmospheric model used in substellar astronomy, yet formal training in it is largely absent from astronomy graduate curricula. Most students receive extensive instruction in radiative transfer, spectroscopy, and statistical inference, and almost none in the thermodynamics and reaction chemistry that determine atmospheric composition. The required knowledge is fragmented across astronomy, planetary science, physical chemistry, and geochemistry, so no single program teaches it.</p>
+      <p>This five-day summer school exists to close that gap. Rather than teaching participants how to run existing atmospheric models, it examines <em>why those models behave the way they do</em> — the theoretical framework needed to critically interpret retrievals, forward models, and observations.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Dates</dt><dd class="tba">TBA — Sept/Oct 2027</dd></div>
+      <div><dt>Location</dt><dd class="tba">TBA</dd></div>
+      <div><dt>Format</dt><dd>5 days, residential</dd></div>
+      <div><dt>Participants</dt><dd>Limited to ~50</dd></div>
+    </dl>
+  </section>
+
+  <section id="goals" class="pad" style="background:var(--muted)">
+    <p class="eyebrow">What you'll take away</p>
+    <h2>Three goals</h2>
+    <div class="grid3">
+      <div>
+        <span class="num">01</span>
+        <h3>Chemical literacy</h3>
+        <p>Quantitative command of thermodynamics, equilibrium chemistry, reaction kinetics, condensation chemistry, cloud microphysics, and mineralogy — enough to set up and solve these problems yourself.</p>
+      </div>
+      <div>
+        <span class="num">02</span>
+        <h3>Across disciplines</h3>
+        <p>Astrochemists and meteoriticists know this chemistry through laboratory work; astronomers need it to read their data. The week puts both groups on the same problem sets.</p>
+      </div>
+      <div>
+        <span class="num">03</span>
+        <h3>Applied to your work</h3>
+        <p>Every concept is applied directly to the models and retrieval tools participants already use, so the week changes how you interpret data the following month.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="pad">
+    <p class="eyebrow">Program</p>
+    <h2>Five days, built in sequence</h2>
+    <p class="lede">Mornings are graduate-level lectures from experts across astronomy, astrochemistry, planetary science, and meteoritics. Afternoons reinforce them through guided computational notebooks and small-group problem solving. Each day depends on the one before it.</p>
+
+    <!-- DAY 1 -->
+    <div class="day-head">
+      <span class="tag">Day 1 · Monday</span>
+      <h3>Thermodynamics: The Foundations</h3>
+    </div>
+    <p class="day-q">Which thermodynamic quantities govern whether a reaction proceeds in a planetary atmosphere, and how do equilibrium calculations predict which molecules and condensates dominate?</p>
+    <div class="colhead"><span>Time</span><span>Session</span></div>
+    <div class="slot break"><div class="time">10:00 AM</div><div class="what"><h4>Arrival &amp; check-in — registration, badges, keys</h4></div></div>
+    <div class="slot break"><div class="time">12:30 PM</div><div class="what"><h4>Lunch</h4></div></div>
+    <div class="slot"><div class="time">1:30 PM</div><div class="what"><span class="kind">Plenary</span><h4>Welcome &amp; introductions</h4><p class="covers">Goals of the week and how the days build on each other; logistics and code of conduct.</p></div></div>
+    <div class="slot"><div class="time">2:00 PM</div><div class="what"><span class="kind">Lecture 1</span><h4>Atmospheric Chemistry in the JWST Era</h4><p class="covers">Why chemistry matters for atmospheric astronomy; scientific motivation from recent JWST discoveries; connecting chemistry to spectra and atmospheric retrievals.</p></div></div>
+    <div class="slot break"><div class="time">3:00 PM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">3:30 PM</div><div class="what"><span class="kind">Lecture 2</span><h4>Chemical Thermodynamics</h4><p class="covers">Internal energy, enthalpy, entropy; Gibbs free energy; chemical potentials; equilibrium constants.</p></div></div>
+    <div class="slot"><div class="time">4:30 PM</div><div class="what"><span class="kind">Lecture 3</span><h4>Chemical Equilibrium</h4><p class="covers">Law of mass action; equilibrium abundance calculations; temperature and pressure dependence; Gibbs free energy minimization.</p></div></div>
+    <div class="slot break"><div class="time">5:30 PM</div><div class="what"><h4>Free time</h4></div></div>
+    <div class="slot break"><div class="time">6:30 PM</div><div class="what"><h4>Dinner</h4></div></div>
+    <div class="slot"><div class="time">8:00 PM</div><div class="what"><span class="kind">Practical</span><h4>Gibbs free energy minimization</h4><p class="covers">Python notebook: Gibbs free energy minimization; calculating equilibrium abundances; comparing predictions with atmospheric observations; small-group problem solving.</p></div></div>
+
+    <!-- DAY 2 -->
+    <div class="day-head">
+      <span class="tag">Day 2 · Tuesday</span>
+      <h3>Disequilibrium Chemistry</h3>
+    </div>
+    <p class="day-q">Why do real atmospheres depart from chemical equilibrium, how does vertical mixing drive quenching, and where do current reaction networks and opacity databases fall short?</p>
+    <div class="colhead"><span>Time</span><span>Session</span></div>
+    <div class="slot break"><div class="time">8:00 AM</div><div class="what"><h4>Breakfast</h4></div></div>
+    <div class="slot"><div class="time">9:00 AM</div><div class="what"><span class="kind">Lecture 1</span><h4>Chemical Kinetics</h4><p class="covers">Reaction rates; temperature dependence; chemical timescales.</p></div></div>
+    <div class="slot break"><div class="time">10:00 AM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">10:30 AM</div><div class="what"><span class="kind">Lecture 2</span><h4>Atmospheric Mixing</h4><p class="covers">Eddy diffusion; mixing timescales; quenching; transport chemistry.</p></div></div>
+    <div class="slot"><div class="time">11:30 AM</div><div class="what"><span class="kind">Lecture 3</span><h4>Disequilibrium Processes</h4><p class="covers">CO–CH₄ chemistry; NH₃ chemistry; photochemistry overview; observational signatures of disequilibrium.</p></div></div>
+    <div class="slot break"><div class="time">12:30 PM</div><div class="what"><h4>Lunch</h4></div></div>
+    <div class="slot"><div class="time">2:00 PM</div><div class="what"><span class="kind">Practical</span><h4>Reaction networks &amp; quenching</h4><p class="covers">Reaction network calculations; quenching exercises; comparing equilibrium and disequilibrium atmospheres; interpreting molecular abundances.</p></div></div>
+    <div class="slot break"><div class="time">3:30 PM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">4:00 PM</div><div class="what"><span class="kind">Practical cont.</span><h4>Group discussion and report-back</h4></div></div>
+    <div class="slot break"><div class="time">5:00 PM</div><div class="what"><h4>Free time</h4></div></div>
+    <div class="slot break"><div class="time">6:30 PM</div><div class="what"><h4>Dinner</h4></div></div>
+
+    <!-- DAY 3 -->
+    <div class="day-head">
+      <span class="tag">Day 3 · Wednesday</span>
+      <h3>Condensation Chemistry &amp; Cloud Formation</h3>
+    </div>
+    <p class="day-q">How do condensation sequences determine which minerals form clouds as an atmosphere cools, and why do crystalline, amorphous and polymorph phases matter for cloud opacity?</p>
+    <div class="colhead"><span>Time</span><span>Session</span></div>
+    <div class="slot break"><div class="time">8:00 AM</div><div class="what"><h4>Breakfast</h4></div></div>
+    <div class="slot"><div class="time">9:00 AM</div><div class="what"><span class="kind">Lecture 1</span><h4>Condensation Thermodynamics</h4><p class="covers">Saturation vapor pressure; Clausius–Clapeyron relation; condensation sequences.</p></div></div>
+    <div class="slot break"><div class="time">10:00 AM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">10:30 AM</div><div class="what"><span class="kind">Lecture 2</span><h4>Cloud Microphysics</h4><p class="covers">Cloud condensation nuclei; nucleation; particle growth; rainout processes.</p></div></div>
+    <div class="slot"><div class="time">11:30 AM</div><div class="what"><span class="kind">Lecture 3</span><h4>Clouds in Brown Dwarfs &amp; Giant Exoplanets</h4><p class="covers">Silicates; iron condensates; sulfides; alkali depletion; JWST cloud discoveries.</p></div></div>
+    <div class="slot break"><div class="time">12:30 PM</div><div class="what"><h4>Lunch</h4></div></div>
+    <div class="slot"><div class="time">2:00 PM</div><div class="what"><span class="kind">Practical</span><h4>Condensation sequences &amp; cloud layers</h4><p class="covers">Condensation sequence calculations; predicting cloud layers; cloud chemistry notebooks; comparing cloudy and cloud-free spectra.</p></div></div>
+    <div class="slot break"><div class="time">3:30 PM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">4:00 PM</div><div class="what"><span class="kind">Practical cont.</span><h4>Group discussion and report-back</h4></div></div>
+    <div class="slot break"><div class="time">5:00 PM</div><div class="what"><h4>Free time</h4></div></div>
+    <div class="slot break"><div class="time">6:30 PM</div><div class="what"><h4>Dinner</h4></div></div>
+
+    <!-- DAY 4 -->
+    <div class="day-head">
+      <span class="tag">Day 4 · Thursday</span>
+      <h3>Mineralogy &amp; Atmospheric Models</h3>
+    </div>
+    <p class="day-q">How do laboratory measurements constrain atmospheric models, how is chemistry implemented inside forward models, and which assumptions matter most?</p>
+    <div class="colhead"><span>Time</span><span>Session</span></div>
+    <div class="slot break"><div class="time">8:00 AM</div><div class="what"><h4>Breakfast</h4></div></div>
+    <div class="slot"><div class="time">9:00 AM</div><div class="what"><span class="kind">Lecture 1</span><h4>Mineralogy for Atmospheric Scientists</h4><p class="covers">Mineral phases; crystalline versus amorphous condensates; polymorphs; laboratory measurements.</p></div></div>
+    <div class="slot break"><div class="time">10:00 AM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">10:30 AM</div><div class="what"><span class="kind">Lecture 2</span><h4>Meteoritics &amp; Condensation Chemistry</h4><p class="covers">Solar nebula chemistry; meteorites as laboratory analogues; constraints on condensation sequences.</p></div></div>
+    <div class="slot"><div class="time">11:30 AM</div><div class="what"><span class="kind">Lecture 3</span><h4>Looking Under the Hood of Atmospheric Models</h4><p class="covers">PICASO, petitCODE, PHOENIX, ATMO; how chemistry grids are generated; where chemical assumptions enter forward models.</p></div></div>
+    <div class="slot break"><div class="time">12:30 PM</div><div class="what"><h4>Lunch</h4></div></div>
+    <div class="slot"><div class="time">2:00 PM</div><div class="what"><span class="kind">Practical</span><h4>Chemistry modules &amp; model comparison</h4><p class="covers">Exploring chemistry modules within atmospheric models; comparing different equilibrium chemistry grids; collaborative model comparison exercises.</p></div></div>
+    <div class="slot break"><div class="time">3:30 PM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">4:00 PM</div><div class="what"><span class="kind">Practical cont.</span><h4>Sensitivity studies</h4></div></div>
+    <div class="slot break"><div class="time">5:00 PM</div><div class="what"><h4>Free time</h4></div></div>
+    <div class="slot break"><div class="time">6:30 PM</div><div class="what"><h4>Group dinner</h4></div></div>
+
+    <!-- DAY 5 -->
+    <div class="day-head">
+      <span class="tag">Day 5 · Friday — half day</span>
+      <h3>Applications to JWST, Roman &amp; ELTs</h3>
+    </div>
+    <p class="day-q">How does chemistry influence atmospheric retrievals, what challenges will future observatories present, and how can interdisciplinary collaboration improve atmospheric science?</p>
+    <div class="colhead"><span>Time</span><span>Session</span></div>
+    <div class="slot break"><div class="time">8:00 AM</div><div class="what"><h4>Breakfast &amp; check-out</h4></div></div>
+    <div class="slot"><div class="time">9:00 AM</div><div class="what"><span class="kind">Lecture 1</span><h4>Chemistry in Atmospheric Retrievals</h4><p class="covers">Chemical priors; retrieved abundances; model assumptions; sources of uncertainty.</p></div></div>
+    <div class="slot break"><div class="time">10:00 AM</div><div class="what"><h4>Coffee break</h4></div></div>
+    <div class="slot"><div class="time">10:30 AM</div><div class="what"><span class="kind">Lecture 2</span><h4>Future Directions</h4><p class="covers">Roman; Extremely Large Telescopes; the Habitable Worlds Observatory; future opportunities in atmospheric chemistry.</p></div></div>
+    <div class="slot"><div class="time">11:30 AM</div><div class="what"><span class="kind">Capstone</span><h4>Looking Under the Hood</h4><p class="covers">Interdisciplinary teams interpret representative JWST spectra: why particular molecules are observed, which condensates should form, where equilibrium chemistry breaks down, and how model assumptions drive retrievals.</p></div></div>
+    <div class="slot"><div class="time">12:30 PM</div><div class="what"><span class="kind">Plenary</span><h4>Closing session</h4><p class="covers">Panel discussion with instructors; career pathways in interdisciplinary atmospheric science; building long-term collaborations; participant feedback.</p></div></div>
+    <div class="slot break"><div class="time">1:00 PM</div><div class="what"><h4>Grab-and-go lunch &amp; departures</h4></div></div>
+  </section>
+
+  <section id="participation" class="pad" style="background:var(--muted)">
+    <p class="eyebrow">Participation</p>
+    <h2>Who this is for</h2>
+    <div class="grid2">
+      <div>
+        <h3>Attendees</h3>
+        <p>Year 3+ graduate students, postdoctoral scholars, junior research scientists, and pre-tenure faculty working on atmospheric modeling, substellar theory, or observational data. Senior researchers and tenured faculty are welcome, as are astrochemists and planetary scientists interested in substellar applications of their expertise.</p>
+        <p><strong style="color:var(--fg)">No prior chemistry background is assumed.</strong> That is a deliberate choice: access to this training has historically tracked institutional resources rather than aptitude.</p>
+      </div>
+      <div>
+        <h3>Applications</h3>
+        <p>Attendance is limited to approximately 50 participants, capped to keep problem-set groups small enough for real engagement with instructors.</p>
+        <p>Application details, deadlines, and the registration fee will be posted here once the venue is confirmed.</p>
+        <div class="callout">
+          <p><strong>Travel support.</strong> Funding will be available for a limited number of graduate students and early-career researchers, usable toward airfare, ground transportation, or family-care costs. Requests will be part of the application.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="setting" class="pad">
+    <p class="eyebrow">Setting</p>
+    <h2>Lake George, the week of the balloons</h2>
+    <p class="lede">We are working to hold the workshop in the Adirondack region of upstate New York, with the week timed to open the Monday after the Adirondack Balloon Festival.</p>
+    <div class="prose">
+      <p>The festival runs Thursday through Sunday each September over Glens Falls and Queensbury, at the southern end of Lake George, and launches several hundred balloons across the weekend. Participants who can travel a day or two early are welcome to catch the mass ascensions before the first lecture on Monday morning.</p>
+      <p>The workshop itself is residential: lodging, meals, and meeting space on one site, so that the problem sets, the meals, and the evening sessions all happen in the same place. <span class="tba">Venue and exact dates to be confirmed.</span></p>
+    </div>
+    <div class="photogrid">
+      <figure>
+        <img src="images/balloon-ascension.jpg" alt="A mass ascension of brightly patterned hot air balloons filling a deep blue sky" loading="lazy" decoding="async">
+        <figcaption>Mass ascension — Saturday morning</figcaption>
+      </figure>
+      <figure>
+        <img src="images/balloon-glow.jpg" alt="A hot air balloon lit from within at night, its burner flame illuminating the rainbow canopy" loading="lazy" decoding="async" style="object-position:50% 42%">
+        <figcaption>Evening glow</figcaption>
+      </figure>
+      <figure>
+        <img src="images/balloon-canopy.jpg" alt="Looking up into the inside of an inflating balloon, a radial grid of red, blue, orange and yellow panels converging on the crown" loading="lazy" decoding="async">
+        <figcaption>Inflation, from inside</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="access" class="pad" style="background:var(--muted)">
+    <p class="eyebrow">Access</p>
+    <h2>Accessibility and conduct</h2>
+    <div class="grid2">
+      <div>
+        <p>The venue is selected to include meals and lodging on site, minimizing out-of-pocket costs. Shuttle vouchers from the nearest major airport are available on request during registration.</p>
+        <p>Microphones are required in all meeting spaces for clear and consistent audio. The application allows participants to request an ADA-amenities room and to note dietary needs. The schedule builds in regular breaks.</p>
+      </div>
+      <div>
+        <p>All participants agree to the <a href="https://aas.org/policies/ethics" style="color:var(--accent)">American Astronomical Society Code of Ethics</a>.</p>
+        <p>Early-career researchers are given priority in leading sessions and discussions, to raise their visibility as emerging leaders in the field.</p>
+        <p>Announcements are distributed through Black In Astro, NSBP, Científico Latino, the AAS CSMA, SGMA and CSWA, the Society of Indigenous Physicists, and the International Society of Non-Binary Scientists.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="pad">
+    <p class="eyebrow">Organizers</p>
+    <h2>Get in touch</h2>
+    <div class="grid2">
+      <div>
+        <h3>Scientific Organizing Committee</h3>
+        <ul class="rule">
+          <li><b>Emily Calamari</b> — NSF MPS-Ascend Postdoctoral Fellow, American Museum of Natural History</li>
+          <li class="tba">Additional SOC members to be listed</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p class="contact" style="color:var(--fg)">ecalamari@amnh.org</p>
+        <p style="margin-top:1rem">Questions about the program, applications, or accessibility are welcome at any time.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="accentbar"></div>
+<footer class="pad">
+  <span class="mono">Supported by the Heising-Simons Foundation</span>
+  <p>Hosted by the Department of Astrophysics, American Museum of Natural History.</p>
+</footer>
