@@ -13,6 +13,9 @@
 }
 
 * { box-sizing: border-box; border-radius: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[id] { scroll-margin-top: 1.5rem; }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -188,6 +191,16 @@ h2 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); letter-spacing: -0.025em; l
 h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .lede { font-size: 1.15rem; color: var(--muted-fg); max-width: 56ch; }
 .prose { max-width: 62ch; }
+
+/* Two-column editorial split: heading left, body right. */
+.split { display: grid; gap: 2rem; }
+@media (min-width: 60rem) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; }
+  .split .split-head { position: sticky; top: 2rem; }
+  .split .prose { max-width: none; }
+  .split .lede { max-width: none; }
+}
+.split > div { min-width: 0; }
 .prose p { color: var(--fg); }
 
 .goals { display: grid; gap: 2.25rem; margin-top: 2.75rem; }
