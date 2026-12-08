@@ -228,9 +228,9 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
   gap: 0.5rem 1.25rem;
 }
 .day-head:first-of-type { margin-top: 2.5rem; }
-.day-head .tag { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.day-head .tag { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 .day-head h3 { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); font-weight: 600; letter-spacing: -0.02em; }
-.day-q { font-family: var(--font-sans); font-style: italic; color: var(--muted-fg); font-size: 0.95rem; margin: 0.6rem 0 0; max-width: 62ch; }
+.day-q { font-family: var(--font-sans); font-style: italic; color: var(--muted-fg); font-size: 1.025rem; margin: 0.6rem 0 0; max-width: 62ch; }
 .colhead { display: none; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-top: 1.5rem; }
 @media (min-width: 44rem) {
   .colhead { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
@@ -247,25 +247,25 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 @media (min-width: 44rem) {
   .slot { grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
 }
-.slot .time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-fg); padding-top: 0.15rem; white-space: nowrap; }
+.slot .time { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted-fg); padding-top: 0.15rem; white-space: nowrap; }
 .slot .what { min-width: 0; }
-.slot .what h4 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
-.slot .kind { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.2rem; }
-.slot .covers { font-size: 0.875rem; color: var(--muted-fg); margin: 0.4rem 0 0; max-width: 64ch; }
+.slot .what h4 { font-size: 1.075rem; font-weight: 600; letter-spacing: -0.01em; }
+.slot .kind { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.2rem; }
+.slot .covers { font-size: 0.95rem; color: var(--muted-fg); margin: 0.4rem 0 0; max-width: 64ch; }
 .slot.break .what h4 { font-weight: 400; color: var(--muted-fg); font-size: 0.925rem; }
 
 /* ---------- Calendar ---------- */
 .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2rem; }
-.legend span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.5rem; }
+.legend span { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.5rem; }
 .legend i { width: 0.7rem; height: 0.7rem; display: block; border-left: 3px solid currentColor; }
 .scrollnote { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); margin: 1.5rem 0 0.5rem; }
 @media (min-width: 56rem) { .scrollnote { display: none; } }
 .calwrap { margin-top: 0.75rem; overflow-x: auto; border: 1px solid var(--fg); }
 .cal {
   display: grid;
-  grid-template-columns: 4.25rem repeat(5, minmax(8.75rem, 1fr));
-  grid-template-rows: auto repeat(27, 1.8rem);
-  min-width: 50rem;
+  grid-template-columns: 4.75rem repeat(5, minmax(10rem, 1fr));
+  grid-template-rows: auto repeat(27, 2.1rem);
+  min-width: 57rem;
   background: var(--bg);
 }
 .cal-corner { grid-column: 1; grid-row: 1; border-bottom: 2px solid var(--fg); border-right: 1px solid var(--border); }
@@ -277,11 +277,11 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
   display: flex; flex-direction: column; gap: 0.1rem;
 }
 .cal-day:last-of-type { border-right: 0; }
-.cal-day b { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
-.cal-day span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.cal-day b { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+.cal-day span { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
 .cal-time {
   grid-column: 1;
-  font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em;
   color: var(--muted-fg);
   text-align: right;
   padding: 0.2rem 0.5rem 0 0;
@@ -291,19 +291,19 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .ev {
   margin: 1px;
   padding: 0.25rem 0.45rem;
-  font-size: 0.7rem;
-  line-height: 1.22;
+  font-size: 0.8125rem;
+  line-height: 1.25;
   overflow: hidden;
   border-left: 3px solid currentColor;
 }
-.ev .evt { display: block; font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; opacity: 0.7; margin-bottom: 0.1rem; }
+.ev .evt { display: block; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em; opacity: 0.75; margin-bottom: 0.12rem; }
 .lect { background: #FADEC0; color: #7A3509; }
 .prac { background: #CDE2E5; color: #0F454E; }
 .plen { background: #0F2429; color: #EFF4F4; }
 .meal { background: #E7EDEC; color: #42585D; }
 .logi { background: #DBE4E4; color: #384C52; }
-.brk  { color: #71868B; border-left-color: transparent; font-size: 0.625rem; }
-.free { color: #86999D; border-left-color: transparent; font-size: 0.625rem; font-style: italic; }
+.brk  { color: #6B8086; border-left-color: transparent; font-size: 0.75rem; }
+.free { color: #7F9297; border-left-color: transparent; font-size: 0.75rem; font-style: italic; }
 
 details.sessions { margin-top: 3rem; border-top: 2px solid var(--fg); }
 details.sessions > summary {
