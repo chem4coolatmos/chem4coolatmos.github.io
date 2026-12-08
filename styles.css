@@ -39,8 +39,8 @@ p { margin: 0 0 1rem; }
 a { color: inherit; }
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
@@ -71,6 +71,7 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--accent-fg);
   padding: 0.6rem 1rem;
+  font-size: 0.75rem;
 }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
@@ -187,7 +188,7 @@ img.band {
 /* ---------- Sections ---------- */
 section { padding-block: 4rem; }
 @media (min-width: 48rem) { section { padding-block: 6rem; } }
-.eyebrow { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.1rem; }
 h2 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 1.25rem; font-weight: 600; }
 h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .lede { font-size: 1.15rem; color: var(--muted-fg); max-width: 56ch; }
@@ -235,7 +236,7 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 @media (min-width: 44rem) {
   .colhead { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
 }
-.colhead span { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); }
+.colhead span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); }
 .slot {
   display: grid;
   grid-template-columns: 1fr;
@@ -347,7 +348,7 @@ ul.rule li b { color: var(--fg); font-weight: 600; }
 
 /* ---------- Facts ---------- */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; border-top: 2px solid var(--fg); padding-top: 1.75rem; margin-top: 2.5rem; }
-.facts dt { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 0.35rem; }
+.facts dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 0.35rem; }
 .facts dd { margin: 0; font-size: 1rem; font-weight: 600; min-width: 0; }
 
 footer { padding-block: 3rem 3.5rem; }
