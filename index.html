@@ -4,15 +4,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
-/* Layout: full-bleed bordered bands, square corners, mono rules — Ray Phoenix palette. */
+/* Full-bleed bordered bands, square corners, mono rules. */
 :root {
-  --bg:        #F5F4EC;
-  --fg:        #442D15;
-  --accent:    #AB7E27;
-  --accent-fg: #F5F4EC;
-  --muted:     #E9E6D5;
-  --muted-fg:  #78573A;
-  --border:    #CBC5B8;
+  --bg:        #F7F5ED;
+  --fg:        #241A0E;
+  --accent:    #9A4A14;
+  --accent-fg: #FAF8F1;
+  --muted:     #E6E0CC;
+  --muted-fg:  #54422C;
+  --border:    #BCB29C;
   --font-sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
@@ -47,6 +47,18 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 
+/* Dark band: rebinds the tokens so children need no special casing. */
+.dark {
+  --bg:       #241A0E;
+  --fg:       #F4F1E6;
+  --muted:    #35281A;
+  --muted-fg: #C6BAA2;
+  --border:   #4C3B26;
+  --accent:   #E2A74E;
+  background: #241A0E;
+  color: #F4F1E6;
+}
+
 /* ---------- Ticker ---------- */
 .ticker {
   background: var(--accent);
@@ -69,15 +81,15 @@ a { color: inherit; }
 /* ---------- Header ---------- */
 .bar {
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--fg);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1rem;
 }
-.wordmark { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
-.wordmark em { font-style: normal; color: var(--muted-fg); }
+.wordmark { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+.wordmark em { font-style: normal; color: var(--accent); }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -95,7 +107,8 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .btn:hover, .btn:focus-visible { background: var(--fg); color: var(--bg); }
-.btn.quiet { border-color: var(--border); }
+.btn.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.solid:hover, .btn.solid:focus-visible { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .btn.sm { padding: 0.5rem 1.1rem; }
 nav.subnav { display: none; background: var(--bg); border-bottom: 1px solid var(--border); }
 @media (min-width: 48rem) { nav.subnav { display: flex; } }
@@ -113,7 +126,7 @@ nav.subnav a {
   transition: color 0.2s;
 }
 nav.subnav a:last-child { border-right: 0; }
-nav.subnav a:hover { color: var(--fg); }
+nav.subnav a:hover { color: var(--accent); }
 
 /* ---------- Hero ---------- */
 .hero { padding-block: 4rem 3rem; }
@@ -123,6 +136,7 @@ nav.subnav a:hover { color: var(--fg); }
   line-height: 0.95;
   letter-spacing: -0.04em;
   max-width: 16ch;
+  font-weight: 600;
 }
 .hero-foot {
   margin-top: 2.5rem;
@@ -133,7 +147,7 @@ nav.subnav a:hover { color: var(--fg); }
 @media (min-width: 52rem) {
   .hero-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; }
 }
-.hero-foot .mono { color: var(--muted-fg); margin: 0 0 1.4rem; }
+.hero-foot .mono { color: var(--accent); margin: 0 0 1.4rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .hero-claim {
   font-size: clamp(1.4rem, 0.9rem + 1.8vw, 2.6rem);
@@ -142,50 +156,34 @@ nav.subnav a:hover { color: var(--fg); }
   margin: 0;
   max-width: 14ch;
   min-width: 0;
+  color: var(--muted-fg);
 }
 @media (min-width: 52rem) { .hero-claim { text-align: right; } }
-.band { display: block; width: 100%; height: clamp(170px, 24vw, 300px); }
-img.band { object-fit: cover; object-position: 50% 62%; height: clamp(200px, 30vw, 420px); background: var(--muted); }
-.accentbar { width: 100%; height: 3px; background: var(--accent); }
-
-/* ---------- Photos ---------- */
-.photogrid { display: grid; gap: 1.75rem; margin-top: 2.75rem; }
-@media (min-width: 48rem) { .photogrid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
-.photogrid figure { margin: 0; min-width: 0; }
-.photogrid img {
+img.band {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: clamp(200px, 30vw, 420px);
   object-fit: cover;
+  object-position: 50% 62%;
   background: var(--muted);
 }
-.photogrid figcaption {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted-fg);
-  border-top: 1px solid var(--border);
-  padding-top: 0.6rem;
-  margin-top: 0.7rem;
-}
-.credit { font-size: 0.8rem; color: var(--muted-fg); margin-top: 2rem; }
+.accentbar { width: 100%; height: 4px; background: var(--accent); }
 
 /* ---------- Sections ---------- */
 section { padding-block: 4rem; }
 @media (min-width: 48rem) { section { padding-block: 6rem; } }
 .eyebrow { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
-h2 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 1.25rem; }
+h2 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 1.25rem; font-weight: 600; }
 h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
-.lede { font-size: 1.15rem; color: var(--muted-fg); max-width: 54ch; }
+.lede { font-size: 1.15rem; color: var(--muted-fg); max-width: 56ch; }
 .prose { max-width: 62ch; }
 .prose p { color: var(--fg); }
 
-.grid3 { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
-@media (min-width: 48rem) { .grid3 { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
-.grid3 > div { min-width: 0; border-top: 1px solid var(--fg); padding-top: 1rem; }
-.grid3 .num { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; color: var(--accent); display: block; margin-bottom: 0.6rem; }
-.grid3 p { font-size: 0.925rem; color: var(--muted-fg); margin: 0.4rem 0 0; }
+.goals { display: grid; gap: 2.25rem; margin-top: 2.75rem; }
+@media (min-width: 46rem) { .goals { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 2rem 2.5rem; } }
+.goals > div { min-width: 0; border-top: 2px solid var(--accent); padding-top: 1rem; }
+.goals .num { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; color: var(--accent); display: block; margin-bottom: 0.6rem; }
+.goals p { font-size: 0.925rem; color: var(--muted-fg); margin: 0.4rem 0 0; }
 
 .grid2 { display: grid; gap: 2.5rem; margin-top: 2rem; }
 @media (min-width: 52rem) { .grid2 { grid-template-columns: 1fr 1fr; gap: 3rem; } }
@@ -193,7 +191,7 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .grid2 p { font-size: 0.95rem; color: var(--muted-fg); }
 .grid2 h3 { margin-bottom: 0.75rem; }
 
-.callout { background: var(--muted); padding: 1.25rem 1.4rem; margin-top: 1.5rem; }
+.callout { background: var(--muted); border-left: 4px solid var(--accent); padding: 1.25rem 1.4rem; margin-top: 1.5rem; }
 .callout p { margin: 0; font-size: 0.925rem; color: var(--muted-fg); }
 .callout strong { color: var(--fg); font-weight: 600; }
 
@@ -209,7 +207,7 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 }
 .day-head:first-of-type { margin-top: 2.5rem; }
 .day-head .tag { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-.day-head h3 { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); font-weight: 500; letter-spacing: -0.02em; }
+.day-head h3 { font-size: clamp(1.3rem, 1rem + 1.2vw, 1.85rem); font-weight: 600; letter-spacing: -0.02em; }
 .day-q { font-family: var(--font-sans); font-style: italic; color: var(--muted-fg); font-size: 0.95rem; margin: 0.6rem 0 0; max-width: 62ch; }
 .colhead { display: none; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-top: 1.5rem; }
 @media (min-width: 44rem) {
@@ -232,16 +230,15 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .slot .what h4 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
 .slot .kind { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.2rem; }
 .slot .covers { font-size: 0.875rem; color: var(--muted-fg); margin: 0.4rem 0 0; max-width: 64ch; }
-.slot.break { background: transparent; }
 .slot.break .what h4 { font-weight: 400; color: var(--muted-fg); font-size: 0.925rem; }
 
 /* ---------- Calendar ---------- */
 .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2rem; }
-.legend span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); display: inline-flex; align-items: center; gap: 0.45rem; }
-.legend i { width: 0.75rem; height: 0.75rem; display: block; border-left: 2px solid currentColor; }
+.legend span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.5rem; }
+.legend i { width: 0.7rem; height: 0.7rem; display: block; border-left: 3px solid currentColor; }
 .scrollnote { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); margin: 1.5rem 0 0.5rem; }
 @media (min-width: 56rem) { .scrollnote { display: none; } }
-.calwrap { margin-top: 0.75rem; overflow-x: auto; border: 1px solid var(--border); }
+.calwrap { margin-top: 0.75rem; overflow-x: auto; border: 1px solid var(--fg); }
 .cal {
   display: grid;
   grid-template-columns: 4.25rem repeat(5, minmax(8.75rem, 1fr));
@@ -249,17 +246,17 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
   min-width: 50rem;
   background: var(--bg);
 }
-.cal-corner { grid-column: 1; grid-row: 1; border-bottom: 1px solid var(--fg); border-right: 1px solid var(--border); }
+.cal-corner { grid-column: 1; grid-row: 1; border-bottom: 2px solid var(--fg); border-right: 1px solid var(--border); }
 .cal-day {
   grid-row: 1;
-  border-bottom: 1px solid var(--fg);
+  border-bottom: 2px solid var(--fg);
   border-right: 1px solid var(--border);
   padding: 0.6rem 0.6rem 0.5rem;
   display: flex; flex-direction: column; gap: 0.1rem;
 }
 .cal-day:last-of-type { border-right: 0; }
 .cal-day b { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
-.cal-day span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); }
+.cal-day span { font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
 .cal-time {
   grid-column: 1;
   font-family: var(--font-mono); font-size: 0.5625rem; letter-spacing: 0.1em;
@@ -275,18 +272,18 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
   font-size: 0.7rem;
   line-height: 1.22;
   overflow: hidden;
-  border-left: 2px solid currentColor;
+  border-left: 3px solid currentColor;
 }
-.ev .evt { display: block; font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; opacity: 0.65; margin-bottom: 0.1rem; }
-.lect, .legend .lect { background: #EDE0C4; color: #5A3F12; }
-.prac, .legend .prac { background: #DCE6DC; color: #35502F; }
-.plen, .legend .plen { background: #442D15; color: #F5F4EC; }
-.meal, .legend .meal { background: #F0EADC; color: #866B41; }
-.logi, .legend .logi { background: #E7E1D2; color: #6F5A31; }
-.brk  { color: #9A917F; border-left-color: transparent; font-size: 0.625rem; }
-.free { color: #AAA394; border-left-color: transparent; font-size: 0.625rem; font-style: italic; }
+.ev .evt { display: block; font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; opacity: 0.7; margin-bottom: 0.1rem; }
+.lect { background: #EBD3A0; color: #4A3008; }
+.prac { background: #CCDEC9; color: #1F3D18; }
+.plen { background: #241A0E; color: #F4F1E6; }
+.meal { background: #EBE2CB; color: #5E4824; }
+.logi { background: #DED6C0; color: #4E3C1C; }
+.brk  { color: #7C7360; border-left-color: transparent; font-size: 0.625rem; }
+.free { color: #8C8471; border-left-color: transparent; font-size: 0.625rem; font-style: italic; }
 
-details.sessions { margin-top: 3rem; border-top: 1px solid var(--fg); }
+details.sessions { margin-top: 3rem; border-top: 2px solid var(--fg); }
 details.sessions > summary {
   cursor: pointer;
   list-style: none;
@@ -301,39 +298,39 @@ details.sessions[open] > summary::after { content: "–"; }
 
 /* ---------- Lists ---------- */
 ul.rule { list-style: none; padding: 0; margin: 0.5rem 0 0; }
-ul.rule li { font-size: 0.925rem; color: var(--muted-fg); padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+ul.rule li { font-size: 0.925rem; color: var(--muted-fg); padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
 ul.rule li:last-child { border-bottom: 0; }
 ul.rule li b { color: var(--fg); font-weight: 600; }
 .tba { color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; }
 
 /* ---------- Facts ---------- */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.75rem; margin-top: 2.5rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem; border-top: 2px solid var(--fg); padding-top: 1.75rem; margin-top: 2.5rem; }
 .facts dt { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 0.35rem; }
-.facts dd { margin: 0; font-size: 1rem; font-weight: 500; min-width: 0; }
+.facts dd { margin: 0; font-size: 1rem; font-weight: 600; min-width: 0; }
 
-footer { border-top: 1px solid var(--fg); padding-block: 3rem 3.5rem; }
-footer .mono { color: var(--muted-fg); display: block; margin-bottom: 0.9rem; }
+footer { padding-block: 3rem 3.5rem; }
+footer .mono { color: var(--accent); display: block; margin-bottom: 0.9rem; }
 footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch; }
-.contact { font-family: var(--font-mono); font-size: 0.9rem; letter-spacing: 0; word-break: break-word; }
+.contact { font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 0; word-break: break-word; color: var(--fg); }
 </style>
 
 <div class="ticker">
   <div class="ticker-track">
-    <span>Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ </span>
-    <span>Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ Chemistry for Cool Atmospheres ✦ Sept/Oct 2027 ✦ Northeast United States ✦ </span>
+    <span>Chemistry for Cool Atmospheres ✦ Fall 2027 ✦ New York ✦ Chemistry for Cool Atmospheres ✦ Fall 2027 ✦ New York ✦ </span>
+    <span>Chemistry for Cool Atmospheres ✦ Fall 2027 ✦ New York ✦ Chemistry for Cool Atmospheres ✦ Fall 2027 ✦ New York ✦ </span>
   </div>
 </div>
 
 <header>
   <div class="bar pad">
     <a class="wordmark" href="#top">Cool Atmospheres <em>27</em></a>
-    <a class="btn sm" href="#participation">Participation →</a>
+    <a class="btn solid sm" href="#participation">Participation →</a>
   </div>
   <nav class="subnav">
     <a href="#about">About</a>
+    <a href="#goals">Goals</a>
     <a href="#program">Program</a>
     <a href="#participation">Participation</a>
-    <a href="#setting">Setting</a>
     <a href="#access">Access</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -344,62 +341,77 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
     <h1>Chemistry for Cool Atmospheres</h1>
     <div class="hero-foot">
       <div>
-        <p class="mono">Sept/Oct 2027 · Northeast United States</p>
+        <p class="mono">Fall 2027 · New York · Dates to be announced</p>
         <div class="hero-cta">
-          <a class="btn" href="#program">View the program →</a>
-          <a class="btn quiet" href="#participation">Who should attend →</a>
+          <a class="btn solid" href="#program">View the program →</a>
+          <a class="btn" href="#participation">Who should attend →</a>
         </div>
       </div>
       <p class="hero-claim">Building chemical literacy for substellar astronomy.</p>
     </div>
   </section>
 
-  <img class="band" src="images/balloon-sky.jpg" alt="Dozens of hot air balloons rising against a clear teal morning sky" loading="eager" decoding="async">
+  <img class="band" src="images/balloon-sky.jpg" alt="Hot air balloons rising against a clear morning sky" loading="eager" decoding="async">
   <div class="accentbar"></div>
 
   <section id="about" class="pad">
-    <p class="eyebrow">The gap</p>
-    <h2>JWST now delivers spectra more precise than the chemistry inside our models.</h2>
-    <p class="lede">The dominant questions have shifted. Not "what molecules are present?" but "why are they present?", "which condensates should form?", and "where does equilibrium chemistry break down?"</p>
+    <p class="eyebrow">Rationale</p>
+    <h2>The challenge facing the community has fundamentally changed.</h2>
+    <p class="lede">The dominant scientific questions are no longer simply, “What molecules are present?” but rather “Why are they present?”, “Which condensates should form?”, “Where does equilibrium chemistry break down?”, and “How sensitive are our conclusions to the underlying chemistry?”</p>
     <div class="prose">
-      <p>Chemistry underpins nearly every atmospheric model used in substellar astronomy, yet formal training in it is largely absent from astronomy graduate curricula. Most students receive extensive instruction in radiative transfer, spectroscopy, and statistical inference, and almost none in the thermodynamics and reaction chemistry that determine atmospheric composition. The required knowledge is fragmented across astronomy, planetary science, physical chemistry, and geochemistry, so no single program teaches it.</p>
-      <p>This five-day summer school exists to close that gap. Rather than teaching participants how to run existing atmospheric models, it examines <em>why those models behave the way they do</em> — the theoretical framework needed to critically interpret retrievals, forward models, and observations.</p>
+      <p>The coming decade represents a transformative period for atmospheric studies of brown dwarfs and giant exoplanets. The James Webb Space Telescope is already delivering spectra of unprecedented precision, revealing molecular abundances, cloud properties and disequilibrium chemistry across a broad range of substellar atmospheres. These observations are expanding our understanding of atmospheric physics while simultaneously exposing the limitations of current atmospheric models.</p>
+      <p>During the Hubble and Spitzer eras, atmospheric analyses were often limited by observational uncertainties. Today, JWST routinely delivers spectra whose precision exceeds the accuracy of many of the physical assumptions embedded within atmospheric models. Future scientific advances will therefore depend not only on observations, but on improving our understanding of the chemistry that governs atmospheric composition, cloud formation, and radiative transfer.</p>
+      <p>Despite chemistry underpinning nearly every atmospheric model used in substellar astronomy, formal training in these topics remains largely absent from astronomy graduate curricula. Most students receive extensive instruction in radiative transfer, spectroscopy, statistical inference, and numerical methods, yet little exposure to the chemistry fundamentals that determine atmospheric composition. This educational gap cannot be addressed through traditional coursework alone, because the required knowledge is fragmented across multiple disciplines.</p>
+      <p><em>Chemistry for Cool Atmospheres</em> is a five-day interdisciplinary summer school designed specifically to bridge this gap. Rather than teaching participants simply how to run existing atmospheric models, the workshop will examine why those models behave the way they do, providing participants with the theoretical framework necessary to critically interpret atmospheric models, retrievals, and observations.</p>
     </div>
     <dl class="facts">
-      <div><dt>Dates</dt><dd class="tba">TBA — Sept/Oct 2027</dd></div>
-      <div><dt>Location</dt><dd class="tba">TBA</dd></div>
-      <div><dt>Format</dt><dd>5 days, residential</dd></div>
-      <div><dt>Participants</dt><dd>Limited to ~50</dd></div>
+      <div><dt>When</dt><dd>Fall 2027</dd></div>
+      <div><dt>Where</dt><dd>New York</dd></div>
+      <div><dt>Format</dt><dd>Five-day summer school</dd></div>
+      <div><dt>Applications</dt><dd class="tba">Check back</dd></div>
     </dl>
   </section>
 
-  <section id="goals" class="pad" style="background:var(--muted)">
-    <p class="eyebrow">What you'll take away</p>
-    <h2>Three goals</h2>
-    <div class="grid3">
+  <section id="goals" class="pad dark">
+    <p class="eyebrow">Scientific goals, outcomes and impact</p>
+    <h2>Five goals for the week</h2>
+    <p class="lede">The workshop will follow a true summer school format, combining structured lectures with guided computational exercises and collaborative problem-solving to develop both conceptual understanding and practical experience.</p>
+    <div class="goals">
       <div>
         <span class="num">01</span>
-        <h3>Chemical literacy</h3>
-        <p>Quantitative command of thermodynamics, equilibrium chemistry, reaction kinetics, condensation chemistry, cloud microphysics, and mineralogy — enough to set up and solve these problems yourself.</p>
+        <h3>Build chemical literacy for atmospheric astronomy</h3>
+        <p>Participants will develop a quantitative understanding of thermodynamics, equilibrium chemistry, reaction kinetics, condensation chemistry, cloud microphysics, and mineralogy — rather than treating atmospheric chemistry as a black box within existing software packages.</p>
       </div>
       <div>
         <span class="num">02</span>
-        <h3>Across disciplines</h3>
-        <p>Astrochemists and meteoriticists know this chemistry through laboratory work; astronomers need it to read their data. The week puts both groups on the same problem sets.</p>
+        <h3>Bridge astronomy, planetary science, and geochemistry</h3>
+        <p>Atmospheric chemistry naturally spans multiple disciplines that rarely train students together. By bringing together varied experts, the workshop will establish a common scientific language while fostering collaborations between communities that increasingly rely upon one another.</p>
       </div>
       <div>
         <span class="num">03</span>
-        <h3>Applied to your work</h3>
-        <p>Every concept is applied directly to the models and retrieval tools participants already use, so the week changes how you interpret data the following month.</p>
+        <h3>Improve interpretation of atmospheric observations</h3>
+        <p>Sessions will demonstrate how thermodynamic and chemical assumptions influence inferred properties, enabling participants to critically evaluate the physical assumptions underlying atmospheric analyses and retrieval and model-fitting results.</p>
+      </div>
+      <div>
+        <span class="num">04</span>
+        <h3>Prepare for the next generation of facilities</h3>
+        <p>As Roman, the ELTs, and future flagship missions extend atmospheric characterization to increasingly challenging targets, researchers will require stronger interdisciplinary expertise than ever before.</p>
+      </div>
+      <div>
+        <span class="num">05</span>
+        <h3>Create lasting community resources</h3>
+        <p>Beyond the workshop itself, lecture notes and worked examples will be made openly available to the broader community on this website.</p>
       </div>
     </div>
   </section>
 
   <section id="program" class="pad">
-    <p class="eyebrow">Program</p>
-    <h2>Five days, built in sequence</h2>
-    <p class="lede">Mornings are graduate-level lectures from experts across astronomy, astrochemistry, planetary science, and meteoritics. Afternoons reinforce them through guided computational notebooks and small-group problem solving. Each day depends on the one before it.</p>
-
+    <p class="eyebrow">Proposed event agenda</p>
+    <h2>Five days, each building on the one before</h2>
+    <p class="lede">Morning sessions will consist of graduate-level lectures delivered by experts from astronomy, astrochemistry, planetary science and meteoritics. Afternoon sessions will reinforce the lecture material through guided computational notebooks, collaborative problem-solving, and small-group discussion.</p>
+    <div class="callout">
+      <p><strong>This agenda is tentative.</strong> Sessions, instructors and timings are still being finalized by the organizing committee and will change. Check back for the confirmed program.</p>
+    </div>
     <div class="legend">
       <span class="lect"><i></i>Lecture</span>
       <span class="prac"><i></i>Hands-on</span>
@@ -499,8 +511,7 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
 
     <details class="sessions">
       <summary>Full session descriptions</summary>
-
-    <!-- DAY 1 -->
+<!-- DAY 1 -->
     <div class="day-head">
       <span class="tag">Day 1 · Monday</span>
       <h3>Thermodynamics: The Foundations</h3>
@@ -593,66 +604,42 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
   </section>
 
   <section id="participation" class="pad" style="background:var(--muted)">
-    <p class="eyebrow">Participation</p>
+    <p class="eyebrow">Expected attendees and communities served</p>
     <h2>Who this is for</h2>
     <div class="grid2">
       <div>
         <h3>Attendees</h3>
-        <p>Year 3+ graduate students, postdoctoral scholars, junior research scientists, and pre-tenure faculty working on atmospheric modeling, substellar theory, or observational data. Senior researchers and tenured faculty are welcome, as are astrochemists and planetary scientists interested in substellar applications of their expertise.</p>
-        <p><strong style="color:var(--fg)">No prior chemistry background is assumed.</strong> That is a deliberate choice: access to this training has historically tracked institutional resources rather than aptitude.</p>
+        <p>The workshop targets graduate students and early-career researchers studying substellar atmospheres who have not had formal training in chemical thermodynamics. We also welcome senior researchers seeking to deepen this background, and astrochemists or planetary scientists interested in substellar applications of their expertise.</p>
+        <p>By focusing on training rather than results-sharing, the workshop serves a group — early-career astronomers without a chemistry background — that existing conferences and summer schools do not currently address.</p>
       </div>
       <div>
         <h3>Applications</h3>
-        <p>Attendance is limited to approximately 50 participants, capped to keep problem-set groups small enough for real engagement with instructors.</p>
-        <p>Application details, deadlines, and the registration fee will be posted here once the venue is confirmed.</p>
+        <p>Attendance will be capped to keep problem-set groups small enough for real engagement with the instructors.</p>
+        <p>Application details, deadlines and the registration fee have not been set yet. <span class="tba">Check back for more information.</span></p>
         <div class="callout">
-          <p><strong>Travel support.</strong> Funding will be available for a limited number of graduate students and early-career researchers, usable toward airfare, ground transportation, or family-care costs. Requests will be part of the application.</p>
+          <p><strong>Travel support.</strong> We will prioritize travel support for graduate students and early-career researchers, particularly those from minority-serving institutions, less-resourced research groups, and international institutions. Requests will form part of the application.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="setting" class="pad">
-    <p class="eyebrow">Setting</p>
-    <h2>Lake George, the week of the balloons</h2>
-    <p class="lede">We are working to hold the workshop in the Adirondack region of upstate New York, with the week timed to open the Monday after the Adirondack Balloon Festival.</p>
-    <div class="prose">
-      <p>The festival runs Thursday through Sunday each September over Glens Falls and Queensbury, at the southern end of Lake George, and launches several hundred balloons across the weekend. Participants who can travel a day or two early are welcome to catch the mass ascensions before the first lecture on Monday morning.</p>
-      <p>The workshop itself is residential: lodging, meals, and meeting space on one site, so that the problem sets, the meals, and the evening sessions all happen in the same place. <span class="tba">Venue and exact dates to be confirmed.</span></p>
-    </div>
-    <div class="photogrid">
-      <figure>
-        <img src="images/balloon-ascension.jpg" alt="A mass ascension of brightly patterned hot air balloons filling a deep blue sky" loading="lazy" decoding="async">
-        <figcaption>Mass ascension — Saturday morning</figcaption>
-      </figure>
-      <figure>
-        <img src="images/balloon-glow.jpg" alt="A hot air balloon lit from within at night, its burner flame illuminating the rainbow canopy" loading="lazy" decoding="async" style="object-position:50% 42%">
-        <figcaption>Evening glow</figcaption>
-      </figure>
-      <figure>
-        <img src="images/balloon-canopy.jpg" alt="Looking up into the inside of an inflating balloon, a radial grid of red, blue, orange and yellow panels converging on the crown" loading="lazy" decoding="async">
-        <figcaption>Inflation, from inside</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="access" class="pad" style="background:var(--muted)">
-    <p class="eyebrow">Access</p>
+  <section id="access" class="pad">
+    <p class="eyebrow">Inclusion plan</p>
     <h2>Accessibility and conduct</h2>
     <div class="grid2">
       <div>
-        <p>The venue is selected to include meals and lodging on site, minimizing out-of-pocket costs. Shuttle vouchers from the nearest major airport are available on request during registration.</p>
-        <p>Microphones are required in all meeting spaces for clear and consistent audio. The application allows participants to request an ADA-amenities room and to note dietary needs. The schedule builds in regular breaks.</p>
+        <p>Our central goal is to lower the disciplinary barriers between astronomy, planetary science, chemistry, and meteoritics. We therefore view inclusion not only in terms of participant demographics, but also in terms of scientific background.</p>
+        <p>We have sought out a venue that includes meals and lodging for participants, to minimize financial obstacles. Shuttle vouchers from the nearest major airport will be available on request during registration. The use of microphones will be required in all meeting spaces to provide clear and consistent audio. The application will allow participants to request an ADA-amenities room and note dietary needs, and the schedule incorporates regular breaks to help mitigate mental and physical fatigue.</p>
       </div>
       <div>
-        <p>All participants agree to the <a href="https://aas.org/policies/ethics" style="color:var(--accent)">American Astronomical Society Code of Ethics</a>.</p>
-        <p>Early-career researchers are given priority in leading sessions and discussions, to raise their visibility as emerging leaders in the field.</p>
-        <p>Announcements are distributed through Black In Astro, NSBP, Científico Latino, the AAS CSMA, SGMA and CSWA, the Society of Indigenous Physicists, and the International Society of Non-Binary Scientists.</p>
+        <p>The workshop will follow the <a href="https://aas.org/policies/ethics" style="color:var(--accent)">American Astronomical Society Code of Ethics</a>, which participants will agree to and sign.</p>
+        <p>Priority will be given to early-career researchers in leading workshops and discussions, to enhance their visibility as scholars and emerging leaders within the field.</p>
+        <p>Announcements will be distributed through organizations dedicated to equity in STEM, including Black In Astro, NSBP, Científico Latino, the AAS CSMA, SGMA and CSWA, the Society of Indigenous Physicists, and the International Society of Non-Binary Scientists.</p>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="pad">
+  <section id="contact" class="pad" style="background:var(--muted)">
     <p class="eyebrow">Organizers</p>
     <h2>Get in touch</h2>
     <div class="grid2">
@@ -660,12 +647,13 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
         <h3>Scientific Organizing Committee</h3>
         <ul class="rule">
           <li><b>Emily Calamari</b> — NSF MPS-Ascend Postdoctoral Fellow, American Museum of Natural History</li>
-          <li class="tba">Additional SOC members to be listed</li>
+          <li class="tba">Three additional SOC members to be listed</li>
         </ul>
+        <p style="margin-top:1.25rem;font-size:0.925rem;color:var(--muted-fg)">Instructors will be announced once confirmed.</p>
       </div>
       <div>
         <h3>Contact</h3>
-        <p class="contact" style="color:var(--fg)">ecalamari@amnh.org</p>
+        <p class="contact">ecalamari@amnh.org</p>
         <p style="margin-top:1rem">Questions about the program, applications, or accessibility are welcome at any time.</p>
       </div>
     </div>
@@ -673,7 +661,7 @@ footer p { font-size: 0.9rem; color: var(--muted-fg); margin: 0; max-width: 56ch
 </main>
 
 <div class="accentbar"></div>
-<footer class="pad">
+<footer class="pad dark">
   <span class="mono">Supported by the Heising-Simons Foundation</span>
-  <p>Hosted by the Department of Astrophysics, American Museum of Natural History.</p>
+  <p>Chemistry for Cool Atmospheres: Building Chemical Literacy for Substellar Astronomy.</p>
 </footer>
