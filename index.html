@@ -6,13 +6,13 @@
 <style>
 /* Full-bleed bordered bands, square corners, mono rules. */
 :root {
-  --bg:        #F7F5ED;
-  --fg:        #241A0E;
-  --accent:    #9A4A14;
-  --accent-fg: #FAF8F1;
-  --muted:     #E6E0CC;
-  --muted-fg:  #54422C;
-  --border:    #BCB29C;
+  --bg:        #F4F7F7;
+  --fg:        #14252B;
+  --accent:    #C2451A;
+  --accent-fg: #FDFAF7;
+  --muted:     #E3EBEB;
+  --muted-fg:  #3E5258;
+  --border:    #B3C2C4;
   --font-sans: "Libre Franklin", system-ui, -apple-system, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
@@ -49,14 +49,14 @@ a { color: inherit; }
 
 /* Dark band: rebinds the tokens so children need no special casing. */
 .dark {
-  --bg:       #241A0E;
-  --fg:       #F4F1E6;
-  --muted:    #35281A;
-  --muted-fg: #C6BAA2;
-  --border:   #4C3B26;
-  --accent:   #E2A74E;
-  background: #241A0E;
-  color: #F4F1E6;
+  --bg:       #0F2429;
+  --fg:       #EFF4F4;
+  --muted:    #1C343A;
+  --muted-fg: #AEC3C6;
+  --border:   #2E4A50;
+  --accent:   #F0A23F;
+  background: #0F2429;
+  color: #EFF4F4;
 }
 
 /* ---------- Ticker ---------- */
@@ -275,13 +275,13 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
   border-left: 3px solid currentColor;
 }
 .ev .evt { display: block; font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; opacity: 0.7; margin-bottom: 0.1rem; }
-.lect { background: #EBD3A0; color: #4A3008; }
-.prac { background: #CCDEC9; color: #1F3D18; }
-.plen { background: #241A0E; color: #F4F1E6; }
-.meal { background: #EBE2CB; color: #5E4824; }
-.logi { background: #DED6C0; color: #4E3C1C; }
-.brk  { color: #7C7360; border-left-color: transparent; font-size: 0.625rem; }
-.free { color: #8C8471; border-left-color: transparent; font-size: 0.625rem; font-style: italic; }
+.lect { background: #FADEC0; color: #7A3509; }
+.prac { background: #CDE2E5; color: #0F454E; }
+.plen { background: #0F2429; color: #EFF4F4; }
+.meal { background: #E7EDEC; color: #42585D; }
+.logi { background: #DBE4E4; color: #384C52; }
+.brk  { color: #71868B; border-left-color: transparent; font-size: 0.625rem; }
+.free { color: #86999D; border-left-color: transparent; font-size: 0.625rem; font-style: italic; }
 
 details.sessions { margin-top: 3rem; border-top: 2px solid var(--fg); }
 details.sessions > summary {
